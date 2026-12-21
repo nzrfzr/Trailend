@@ -70,10 +70,12 @@ public final class UITheme {
 
     private static JButton styledButton(String text, Color bg, Color hoverBg, Color fg, Color borderColor) {
         JButton btn = new JButton(text);
+        btn.setUI(new javax.swing.plaf.basic.BasicButtonUI());
         btn.setFont(FONT_BODY_BOLD);
         btn.setForeground(fg);
         btn.setBackground(bg);
         btn.setOpaque(true);
+        btn.setContentAreaFilled(true);
         btn.setFocusPainted(false);
         btn.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
         Border inner = BorderFactory.createEmptyBorder(8, 16, 8, 16);

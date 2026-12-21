@@ -166,10 +166,12 @@ public class MainFrame extends JFrame {
 
     private void addNavButton(JPanel container, String key, String label) {
         JButton btn = new JButton(label);
+        btn.setUI(new javax.swing.plaf.basic.BasicButtonUI());
         btn.setFont(UITheme.FONT_BODY_BOLD);
         btn.setHorizontalAlignment(SwingConstants.LEFT);
         btn.setFocusPainted(false);
         btn.setOpaque(true);
+        btn.setContentAreaFilled(true);
         btn.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
         btn.setBorder(BorderFactory.createEmptyBorder(10, 14, 10, 14));
         btn.setBackground(UITheme.SURFACE);
@@ -186,6 +188,11 @@ public class MainFrame extends JFrame {
             JButton btn = entry.getValue();
             btn.setBackground(active ? UITheme.ACCENT : UITheme.SURFACE);
             btn.setForeground(active ? Color.WHITE : UITheme.TEXT_PRIMARY);
+            btn.setBorder(active
+                    ? BorderFactory.createCompoundBorder(
+                            BorderFactory.createMatteBorder(0, 4, 0, 0, UITheme.ACCENT_HOVER),
+                            BorderFactory.createEmptyBorder(10, 10, 10, 14))
+                    : BorderFactory.createEmptyBorder(10, 14, 10, 14));
         }
         cardLayout.show(contentPanel, key);
         refreshCard(key);
