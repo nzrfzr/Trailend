@@ -1,0 +1,7 @@
+# Konfigurasi koneksi database Trailend
+# Salin file ini menjadi config/db.properties dan sesuaikan dengan environment lokal.
+db.host=localhost
+db.port=3306
+db.name=trailend_db
+db.user=root
+db.password=
