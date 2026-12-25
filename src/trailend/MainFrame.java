@@ -105,9 +105,9 @@ public class MainFrame extends JFrame {
                 BorderFactory.createMatteBorder(1, 0, 0, 0, UITheme.BORDER),
                 BorderFactory.createEmptyBorder(12, 14, 14, 14)
         ));
-        JButton btnLogout = UITheme.secondaryButton("Logout");
-        btnLogout.addActionListener(e -> handleLogout());
-        sidebarFooter.add(btnLogout, BorderLayout.CENTER);
+        JButton btnKeluar = UITheme.secondaryButton("Keluar");
+        btnKeluar.addActionListener(e -> handleKeluar());
+        sidebarFooter.add(btnKeluar, BorderLayout.CENTER);
         sidebar.add(sidebarFooter, BorderLayout.SOUTH);
 
         root.add(sidebar, BorderLayout.WEST);
@@ -212,11 +212,10 @@ public class MainFrame extends JFrame {
         }
     }
 
-    private void handleLogout() {
-        if (UITheme.confirm(this, "Keluar dari sesi petugas saat ini?", "Konfirmasi Logout")) {
-            LoginFrame login = new LoginFrame();
-            login.setVisible(true);
+    private void handleKeluar() {
+        if (UITheme.confirm(this, "Tutup aplikasi Trailend?", "Konfirmasi Keluar")) {
             dispose();
+            System.exit(0);
         }
     }
 }

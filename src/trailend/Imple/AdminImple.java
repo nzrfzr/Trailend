@@ -90,6 +90,40 @@ public class AdminImple implements AdminInterface {
         }
     }
 
+    @Override
+    public Admin getOrCreateDefaultAdmin() throws SQLException {
+        String selectSql = "SELECT id_admin, username, password_hash, nama_lengkap, status "
+                + "FROM admin WHERE status = 'AKTIF' ORDER BY id_admin ASC LIMIT 1";
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(selectSql);
+             ResultSet rs = ps.executeQuery()) {
+            if (rs.next()) {
+                return new Admin(
+                        rs.getInt("id_admin"),
+                        rs.getString("username"),
+                        rs.getString("password_hash"),
+                        rs.getString("nama_lengkap"),
+                        rs.getString("status")
+                );
+            }
+        }
+        createInitialAdmin("petugas", "trailend123", "Petugas Trailend");
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(selectSql);
+             ResultSet rs = ps.executeQuery()) {
+            if (rs.next()) {
+                return new Admin(
+                        rs.getInt("id_admin"),
+                        rs.getString("username"),
+                        rs.getString("password_hash"),
+                        rs.getString("nama_lengkap"),
+                        rs.getString("status")
+                );
+            }
+        }
+        throw new SQLException("Gagal menyiapkan akun petugas default.");
+    }
+
     public static String hashPassword(String password) {
         byte[] salt = new byte[16];
         new SecureRandom().nextBytes(salt);
