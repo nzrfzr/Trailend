@@ -2,23 +2,23 @@ package trailend;
 
 import java.awt.BorderLayout;
 import java.awt.CardLayout;
-import java.awt.Color;
-import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.GridLayout;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import javax.swing.BorderFactory;
+import javax.swing.ButtonGroup;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.JToggleButton;
 import javax.swing.SwingConstants;
 import trailend.Entity.Admin;
 
 /**
- * Jendela utama Trailend dengan navigasi sidebar solid dan area konten CardLayout.
+ * Jendela utama Trailend dengan navigasi sidebar dan area konten CardLayout.
  */
 public class MainFrame extends JFrame {
 
@@ -33,7 +33,8 @@ public class MainFrame extends JFrame {
     private final Admin currentAdmin;
     private final CardLayout cardLayout = new CardLayout();
     private final JPanel contentPanel = new JPanel(cardLayout);
-    private final Map<String, JButton> navButtons = new LinkedHashMap<>();
+    private final Map<String, JToggleButton> navButtons = new LinkedHashMap<>();
+    private final ButtonGroup navGroup = new ButtonGroup();
     private JLabel lblTopTitle;
 
     private DashboardPanel dashboardPanel;
@@ -165,34 +166,19 @@ public class MainFrame extends JFrame {
     }
 
     private void addNavButton(JPanel container, String key, String label) {
-        JButton btn = new JButton(label);
-        btn.setUI(new javax.swing.plaf.basic.BasicButtonUI());
-        btn.setFont(UITheme.FONT_BODY_BOLD);
+        JToggleButton btn = new JToggleButton(label);
         btn.setHorizontalAlignment(SwingConstants.LEFT);
-        btn.setFocusPainted(false);
-        btn.setOpaque(true);
-        btn.setContentAreaFilled(true);
-        btn.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
-        btn.setBorder(BorderFactory.createEmptyBorder(10, 14, 10, 14));
-        btn.setBackground(UITheme.SURFACE);
-        btn.setForeground(UITheme.TEXT_PRIMARY);
         btn.addActionListener(e -> navigateTo(key, label));
+        navGroup.add(btn);
         navButtons.put(key, btn);
         container.add(btn);
     }
 
     private void navigateTo(String key, String title) {
         lblTopTitle.setText(title);
-        for (Map.Entry<String, JButton> entry : navButtons.entrySet()) {
-            boolean active = entry.getKey().equals(key);
-            JButton btn = entry.getValue();
-            btn.setBackground(active ? UITheme.ACCENT : UITheme.SURFACE);
-            btn.setForeground(active ? Color.WHITE : UITheme.TEXT_PRIMARY);
-            btn.setBorder(active
-                    ? BorderFactory.createCompoundBorder(
-                            BorderFactory.createMatteBorder(0, 4, 0, 0, UITheme.ACCENT_HOVER),
-                            BorderFactory.createEmptyBorder(10, 10, 10, 14))
-                    : BorderFactory.createEmptyBorder(10, 14, 10, 14));
+        JToggleButton activeBtn = navButtons.get(key);
+        if (activeBtn != null) {
+            activeBtn.setSelected(true);
         }
         cardLayout.show(contentPanel, key);
         refreshCard(key);
